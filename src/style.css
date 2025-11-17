@@ -1,19 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap');
+
 :root {
   --color-100:#afb0ab;
   --color-200:#ab741b;
   --color-300:#8f8f87;
 }
 
+
 *{
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+p,a {
+  font-family: "Geist Mono";
+  font-size: .8rem;
+  line-height: 1;
+  letter-spacing: -.0125rem;
+  text-decoration: none;
+  color: var(--color-100);
 }
-a:hover {
-  color: #535bf2;
+
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+
+body {
+  overflow: hidden;
+  background: var(--color-100);
+}
+
+.loader {
+  z-index: 9999;
+  padding: .5rem;
+  width: 100%;
+  height: 100vh;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 300px;
+  /* display: none; */
+  .texts {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 30px;
+    padding-block: 30px;
+    p {
+      text-transform: uppercase;
+    }
+  }
+  .progress {
+    display: inline-block;
+    text-align: center;
+    color: var(--color-200);
+  }
+  .loader-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%) scale(0.1);
+    height: 100%;
+    aspect-ratio: 1/1;
+    background: var(--color-200);
+  }
+}
+
+.hero-section {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  .hero-image {
+    width: 80%;
+    height: 80%;
+  }
+  nav {
+    width: 100%;
+    position: absolute;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 1rem;
+    top: 0;
+    left: 0;
+    background: rgba(255, 255, 255, 0.546);
+    backdrop-filter: blur(50%);
+    .nav-phone-name , .visit {
+      color: var(--color-200);
+      font-weight: 600;
+    }
+    .items a {
+      color: var(--color-200);
+      background: var(--color-200);
+      color: white;
+      padding: .3rem .6rem;
+      font-size: .85rem;
+    }
+  }
+  .hero-content {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: fit-content;
+    .copy {
+      background: white;
+      width: 100%;
+      text-align: center;
+      padding: .6rem;
+    }
+    .buy {
+      width: 100%;
+      background: var(--color-200);
+      text-align: center;
+      padding: .6rem;
+      a {
+        color: white;
+        cursor: pointer;
+      }
+    }
+  }
+}
+
+
+@media (max-width:800px) {
+  nav .items {
+    display: none;
+  }
+  .hero-section {
+    .hero-image {
+      width: 100%;
+      height: 100%;
+      img {
+        scale: 1.4;
+      }
+    }
+  }
+}
+
+@media (min-width:800px) {
+  .loader {
+    display: flex;
+    flex-direction: row;
+    gap: 0;
+    padding-bottom: 200px;
+    .texts {
+      flex-direction: row;
+      gap: 10px;
+      p {
+        width: 50%;
+        max-width: 450px;
+      }
+    }
+    .progress {
+      text-align: center;
+      flex: 1;
+    }
+  }
 }
