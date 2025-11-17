@@ -44,7 +44,7 @@ window.addEventListener("DOMContentLoaded", () => {
   const TimeLine = gsap.timeline({
     onComplete(){
       const TL = gsap.timeline()
-      TL.to('.loader-box',{scale:1.5})
+      gsap.to('.loader-box',{scale:2.5,duration:1})
       TL.to('.loader',{
         clipPath:'polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)',
         duration:1.3,
